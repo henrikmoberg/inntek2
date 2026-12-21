@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inntek forside 2</title>
+<meta name="claude:search" content="Front page design proposal number two for Inntek AS, a Norwegian firm doing independent control of structural safety and geotechnics. A light, airy page with a staggered headline and hand-drawn marks, a scrolling reference ticker, and large rounded photo panels carrying single statements. Website mockup, landing page, homepage concept in Norwegian.">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("fx")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: bone-coloured page with lots of air, a staggered sentence headline with pen marks,
+   and rounded photo panels that slide over the section before them, each carrying one statement. */
+:root{
+  color-scheme: light;
+  --bone:#f2f0e7;         /* page */
+  --shell:#e8e5d8;        /* quiet fills: ticker, cards */
+  --ink:#19231f;          /* deep spruce, all text and pen marks */
+  --moss:#55615a;         /* secondary text */
+  --line:#cfcbbb;         /* hairlines */
+  --hivis:#d9e24b;        /* hi-vis jacket yellow, used in dots only */
+  --sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"Spline Sans Mono",ui-monospace,Consolas,monospace;
+  --gut:clamp(20px,4vw,48px);
+  --max:1440px;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bone);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+[id]{scroll-margin-top:84px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:40;background:rgba(242,240,231,.94)}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.brand img{height:40px;width:auto}
+.nav{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
+.nav a.link{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:6px 0;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat;transition:background-size .35s}
+.nav a.link:hover{background-size:100% 1px}
+.pill{display:inline-flex;align-items:center;gap:14px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);border-radius:999px;padding:6px 7px 6px 18px;transition:background .2s,color .2s}
+.pill i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bone);font-style:normal;font-size:13px;transition:background .2s,color .2s,transform .2s}
+.pill:hover{background:var(--ink);color:var(--bone)}
+.pill:hover i{background:var(--hivis);color:var(--ink);transform:translateX(2px)}
+.pill.inv{border-color:#fff;color:#fff}
+.pill.inv i{background:#fff;color:var(--ink)}
+.pill.inv:hover{background:#fff;color:var(--ink)}
+.more{display:inline-flex;gap:10px;align-items:baseline;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.more::before{content:"↳";font-size:15px;transition:transform .2s}
+.more:hover::before{transform:translateX(4px)}
+.more span{padding-bottom:3px;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat;transition:background-size .35s}
+.more:hover span{background-size:100% 1px}
+.menu-btn{display:none;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:inherit;cursor:pointer;padding:8px 0}
+
+/* ---------- hero ---------- */
+.hero{background:var(--bone);padding-top:72px}
+.hero .in{min-height:calc(100vh - 72px);max-height:1000px;display:grid;grid-template-rows:1fr auto;padding-bottom:26px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,96px);align-items:center;padding-block:48px}
+.hero h1{font-weight:500;font-size:clamp(2.3rem,5.4vw,5.2rem);line-height:1.12;letter-spacing:-.025em}
+.hero h1 span.l{display:block;white-space:nowrap}
+.hero h1 .i1{padding-left:1.35em}
+.hero h1 .i2{padding-left:1.35em}
+.pen{position:relative;display:inline-block}
+.pen svg{position:absolute;overflow:visible;pointer-events:none}
+.pen.ring svg{left:-6%;top:4%;width:112%;height:104%}
+.pen.under svg{left:-5%;bottom:-.22em;width:112%;height:.3em}
+.pen path{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pen svg.fit path{vector-effect:none}
+html.fx .pen path{stroke-dasharray:1;stroke-dashoffset:1}
+html.fx .hero h1.seen .pen path{animation:draw 1s cubic-bezier(.6,.1,.2,1) .85s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero figure img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+.hero figcaption{margin-top:18px;color:var(--moss);line-height:1.35}
+.ticker{display:flex;align-items:center;gap:6px;background:var(--shell);border-radius:8px;padding:8px;overflow:hidden}
+.ticker .tag{flex:none;background:var(--bone);border-radius:5px;padding:9px 12px;display:flex;align-items:center;gap:9px}
+.ticker .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hivis);box-shadow:0 0 0 1px var(--ink)}
+.ticker .run{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.ticker ul{display:flex;width:max-content;animation:run 80s linear infinite}
+.ticker:hover ul{animation-play-state:paused}
+.ticker li{white-space:nowrap;padding-inline:26px;font-family:var(--mono);font-size:13px}
+.ticker li b{font-weight:400;color:var(--moss);margin-right:12px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* ---------- photo panels ---------- */
+.stack{position:relative;z-index:1}
+.panel{position:relative;border-radius:var(--r) var(--r) 0 0;overflow:hidden;color:#fff;min-height:min(92vh,860px);display:grid;place-items:center;text-align:center;background:var(--ink)}
+.panel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel::after{content:"";position:absolute;inset:0;background:rgba(18,26,22,.42)}
+.panel .say{position:relative;z-index:2;padding:80px var(--gut);display:grid;justify-items:center;gap:34px}
+.panel p.big{font-size:clamp(1.7rem,3.4vw,3.1rem);line-height:1.16;letter-spacing:-.015em;font-weight:400;max-width:19em;text-wrap:balance}
+.sheet{background:var(--bone);position:relative}
+
+/* ---------- text + offset images ---------- */
+.offset{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding-block:clamp(80px,11vw,170px)}
+.offset .txt{grid-column:2/7;align-self:center;display:grid;gap:26px;justify-items:start}
+.offset h2{font-weight:500;font-size:clamp(1.5rem,2.3vw,2.15rem);line-height:1.18;letter-spacing:-.015em;max-width:17em;text-wrap:balance}
+.offset .txt p{font-size:15.5px;color:#34413b;max-width:54ch}
+.offset .a{grid-column:10/13;grid-row:1}
+.offset .b{grid-column:7/10;grid-row:1;align-self:end;margin-top:62%}
+.offset figure img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;transition:transform .6s ease}
+.offset figure{overflow:hidden;border-radius:8px}
+.offset figure:hover img{transform:scale(1.04)}
+.klasse{width:100%;max-width:520px;border-top:1px solid var(--ink)}
+.klasse li{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.klasse li b{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--moss)}
+.klasse li em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.klasse li.ja em{background:var(--hivis);padding:3px 8px;border-radius:999px}
+.klasse li.nei em{color:var(--moss)}
+.three{display:grid;gap:22px;width:100%;max-width:520px}
+.three li{display:grid;grid-template-columns:48px 1fr;gap:14px}
+.three li b{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--moss);padding-top:4px}
+.three h3{font-size:1.05rem;font-weight:600;margin-bottom:4px}
+.three p{font-size:15px;color:#34413b}
+
+/* ---------- big word over landscape ---------- */
+.ground{--land:clamp(320px,52vw,760px);--pad:clamp(40px,6vw,90px);position:relative;padding-top:var(--pad);text-align:center;overflow:hidden}
+.ground h2{font-weight:400;font-size:clamp(3rem,10vw,10rem);line-height:.92;letter-spacing:-.04em;position:absolute;left:-2.6vw;right:2.6vw;z-index:2;top:calc(var(--pad) + .36 * var(--land) - .55em)}
+@media (max-width:620px){.ground h2{left:0;right:0}}
+.ground .land{overflow:hidden;position:relative;height:var(--land)}
+.ground .land img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.ground .land img.cut{z-index:3;pointer-events:none} /* the left mountain, cut out, so the heading passes behind it */
+.ground .land::before{z-index:4;content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bone) 0%,rgba(242,240,231,.55) 16%,rgba(242,240,231,0) 38%,rgba(242,240,231,0) 62%,var(--bone) 100%)}
+.fag{text-align:left;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:clamp(-120px,-8vw,-40px);position:relative;z-index:5;padding-bottom:clamp(80px,10vw,150px)}
+.fag article{background:var(--shell);border-radius:12px;padding:clamp(24px,3vw,40px);display:grid;gap:18px;align-content:start;justify-items:start}
+.fag article:nth-child(1){grid-column:2/7}
+.fag article:nth-child(2){grid-column:7/12}
+.fag h3{font-weight:500;font-size:clamp(1.5rem,2.3vw,2.15rem);line-height:1.15;letter-spacing:-.015em}
+.fag p{font-size:15.5px;color:#34413b;max-width:46ch}
+.fag ul{display:flex;flex-wrap:wrap;gap:6px}
+.fag ul li{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+
+/* ---------- referanser ---------- */
+.refs{padding-block:clamp(80px,10vw,150px)}
+.refs .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-bottom:clamp(36px,5vw,64px)}
+.refs .head h2{grid-column:2/8;font-weight:500;font-size:clamp(2rem,4.2vw,3.9rem);line-height:1.08;letter-spacing:-.025em}
+.refs .head p{grid-column:9/12;align-self:end;font-size:15.5px;color:#34413b}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-inline:calc(100%/12)}
+.chips li{background:var(--shell);border-radius:999px;padding:9px 16px 9px 12px;font-size:15px;display:flex;gap:10px;align-items:baseline;transition:background .2s,color .2s}
+.chips li b{font-family:var(--mono);font-weight:400;font-size:11px;color:var(--moss);transition:color .2s}
+.chips li:hover{background:var(--ink);color:var(--bone)}
+.chips li:hover b{color:var(--hivis)}
+.proj-head{margin:clamp(64px,8vw,120px) calc(100%/12) 26px;display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+.proj-head h3{font-weight:500;font-size:clamp(1.5rem,2.3vw,2.15rem);letter-spacing:-.015em;line-height:1.15}
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);margin-inline:calc(100%/12)}
+.proj li{background:var(--bone);padding:24px 22px 28px 0;display:grid;gap:10px;align-content:start;transition:background .2s,padding .2s}
+.proj li:not(:nth-child(3n+1)){padding-left:22px}
+.proj li:hover{background:var(--shell);padding-left:22px}
+.proj .mono{color:var(--moss);font-size:11px}
+.proj h4{margin:0;font-size:1.15rem;font-weight:600;line-height:1.25}
+.proj p{font-size:14.5px;color:#34413b}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:var(--bone);position:relative;z-index:1}
+footer .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding-block:clamp(48px,6vw,84px) 32px}
+footer .logo{grid-column:1/5}
+footer .logo img{height:56px;width:auto}
+footer .col{grid-column:span 2}
+footer .col.wide{grid-column:span 3}
+footer h5{margin:0 0 12px;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(242,240,231,.55)}
+footer a{text-decoration:none;border-bottom:1px solid rgba(242,240,231,.3)}
+footer a:hover{border-bottom-color:var(--hivis)}
+footer li{margin-bottom:4px}
+footer .base{grid-column:1/13;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(242,240,231,.18);padding-top:20px;margin-top:40px;color:rgba(242,240,231,.55)}
+
+/* The hero stays put while the first panel slides over it. Plain position: sticky, no scroll script. */
+@media (min-width:981px) and (min-height:700px) and (max-height:1000px){
+  .hero{position:sticky;top:0;z-index:0}
+}
+
+@media (max-width:980px){
+  .nav a.link{display:none}
+  .menu-btn{display:block}
+  .nav.open{position:absolute;top:100%;left:0;right:0;display:grid;gap:2px;padding:10px var(--gut) 22px;background:var(--bone);border-bottom:1px solid var(--line)}
+  .nav.open a.link{display:block;font-size:15px;padding:10px 0}
+  .nav.open .pill{justify-self:start;margin-top:8px}
+  .nav.open .menu-btn{position:absolute;top:-52px;right:var(--gut)}
+  .hero .in{min-height:0;max-height:none}
+  .hero .grid{grid-template-columns:1fr;padding-block:40px 36px}
+  .hero figure{max-width:520px}
+  .offset .txt{grid-column:1/13;margin-bottom:40px}
+  .offset .a{grid-column:7/13;grid-row:2}
+  .offset .b{grid-column:1/7;grid-row:2;margin-top:30%}
+  .fag article:nth-child(n){grid-column:1/13}
+  .refs .head h2,.refs .head p{grid-column:1/13}
+  .chips,.proj,.proj-head{margin-inline:0}
+  .proj{grid-template-columns:1fr 1fr}
+  .proj li:nth-child(n){padding-left:0}
+  .proj li:nth-child(even){padding-left:22px}
+  footer .logo,footer .col,footer .col.wide{grid-column:span 6}
+  footer .logo{grid-column:1/13}
+}
+@media (max-width:620px){
+  .hero h1 span.l{white-space:normal}
+  .hero h1 .i1,.hero h1 .i2{padding-left:.7em}
+  .proj{grid-template-columns:1fr}
+  .proj li:nth-child(n){padding-left:0}
+  .klasse li{grid-template-columns:36px 1fr}
+  .klasse li em{grid-column:2;justify-self:start}
+  footer .col,footer .col.wide{grid-column:1/13}
+  .panel{min-height:72vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .ticker .run{overflow-x:auto}
+}
+
+/* ---------- life: everything below only applies when motion is allowed (html.fx) ---------- */
+html.fx .ln .w{display:inline-block;filter:blur(4px);opacity:0;transition:filter .9s ease,opacity .9s ease;transition-delay:calc(var(--l,0)*130ms)}
+html.fx .ln.seen .w{filter:blur(0);opacity:1}
+html.fx .rv{opacity:0;translate:0 22px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+html.fx .rv.seen{opacity:1;translate:0 0}
+html.fx .hero h1 .l{filter:blur(4px);opacity:0;transition:filter 1s ease,opacity 1s ease;transition-delay:calc(var(--l,0)*170ms)}
+html.fx .hero h1.seen .l{filter:blur(0);opacity:1}
+.ground h2 .mask{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.ground h2 .rise{display:block}
+html.fx .ground h2 .rise{transform:translateY(105%);transition:transform 1.4s cubic-bezier(.16,.84,.24,1)}
+html.fx .ground h2.seen .rise{transform:none}
+html.fx [data-par]{scale:var(--s,1.16);translate:0 calc(var(--p,0)*var(--amt,6%))}
+html.fx .panel>img[data-par]{--s:1.12;--amt:5%}
+html.fx .ground .land img[data-par]{--s:1.14;--amt:6%}
+html.fx .offset .b img[data-par]{animation:breathe 18s ease-in-out infinite alternate}
+@keyframes breathe{from{scale:1.34}to{scale:1.16}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#hjem" aria-label="Inntek, til toppen"><img src="img/logo-mork.png" alt="Inntek"></a>
+    <nav class="nav" id="nav" aria-label="Hovedmeny">
+      <a class="link" href="#kontroll">Uavhengig kontroll</a>
+      <a class="link" href="#hvorfor">Hvorfor Inntek</a>
+      <a class="link" href="#fag">Fagområder</a>
+      <a class="link" href="#referanser">Referanser</a>
+      <a class="pill" href="#kontakt">Kontakt <i>→</i></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Meny</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hjem">
+  <div class="wrap in">
+    <div class="grid">
+      <h1>
+        <span class="l">Trygge bygg begynner</span>
+        <span class="l i1">med <span class="pen ring">uavhengig<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M15 8C32 2 72 1 89 7c11 4 11 19-3 25-17 7-57 8-74 2C-1 29-2 14 9 9c9-4 22-6 37-6"/></svg></span></span>
+        <span class="l i2">kontroll fra</span>
+        <span class="l"><span class="pen under">Inntek.<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 7C22 3 48 2 72 3c10 0 19 1 27 2"/></svg></span></span>
+      </h1>
+      <figure>
+        <img src="img/armering-ovenfra.jpg" alt="Tre personer går gjennom tegninger på en byggeplass, sett ovenfra" fetchpriority="high">
+        <figcaption class="mono">Konstruksjonssikkerhet.<br>Geoteknikk.<br>Tiltaksklasse 2.</figcaption>
+      </figure>
+    </div>
+    <div class="ticker" aria-label="Gjennomførte uavhengige kontroller">
+      <span class="tag mono">Referanser</span>
+      <div class="run"><ul id="tick">
+        <li><b>01</b>Coop Obs Bygg Oppdal</li><li><b>02</b>Moøya driftssentral</li><li><b>03</b>Hårstad Minde B2</li><li><b>04</b>Tynset politistasjon</li><li><b>05</b>Røros legesenter</li><li><b>06</b>Gårbakken Hageby</li><li><b>07</b>Rørosmeieriet</li><li><b>08</b>Rømmetunet</li><li><b>09</b>Tynset svømmehall</li><li><b>10</b>Vola barnehage</li><li><b>11</b>Tjønnbakken</li><li><b>12</b>Røros videregående skole</li><li><b>13</b>Alvdal barneskole</li><li><b>14</b>Os barnehage</li><li><b>15</b>Malvik samfunnshus</li><li><b>16</b>Hanstad skole</li><li><b>17</b>Roa omsorgsboliger</li><li><b>18</b>Rennebu helsesenter</li><li><b>19</b>The Lodge høyfjellshotell</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<div class="stack">
+  <section class="panel">
+    <img src="img/betong-stoping-2.jpg" alt="Betong støpes over armeringsnett" loading="lazy">
+    <div class="say"><p class="big">Uavhengig kontroll fanger opp feilene før de blir støpt inn.</p></div>
+  </section>
+
+  <section class="sheet" id="kontroll">
+    <div class="wrap offset">
+      <div class="txt">
+        <h2>I tiltaksklasse 2 og 3 er uavhengig kontroll et lovkrav.</h2>
+        <p>Når konstruksjonssikkerhet eller geoteknikk er plassert i tiltaksklasse 2 eller 3, krever byggesaksforskriften (SAK10 kapittel 14) uavhengig kontroll av både prosjektering og utførelse. Uten kontrollen gis det ikke ferdigattest. Ansvaret for at den blir gjort ligger hos tiltakshaver.</p>
+        <ul class="klasse">
+          <li class="nei"><b>TK 1</b><span>Småhus, naust og mindre lagerbygg</span><em>Ikke påkrevd</em></li>
+          <li class="ja"><b>TK 2</b><span>Boligblokker, skoler, publikumsbygg og arbeidsbygg</span><em>Påkrevd</em></li>
+          <li class="ja"><b>TK 3</b><span>Stor kompleksitet og store konsekvenser ved feil</span><em>Påkrevd</em></li>
+        </ul>
+        <a class="more" href="#kontakt"><span>Usikker på tiltaksklassen? Spør oss</span></a>
+      </div>
+      <figure class="a"><img src="img/ingeniorer-bakfra.jpg" alt="To ingeniører ser på tegninger på nettbrett" loading="lazy"></figure>
+      <figure class="b"><img src="img/betong-rom.jpg" alt="Utkragede dekker i plasstøpt betong" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="panel">
+    <img src="img/kraner-skumring.jpg" alt="Byggekraner mot kveldshimmel" loading="lazy">
+    <div class="say"><p class="big">Det viktigste i et bygg er det du aldri ser når det står ferdig.</p></div>
+  </section>
+
+  <section class="sheet" id="hvorfor">
+    <div class="wrap offset">
+      <div class="txt">
+        <h2>Vi har selv sittet på andre siden av bordet.</h2>
+        <p>Inntek ble etablert i 2024, men vi har mange år bak oss som prosjekterende. Det gir oss god faglig innsikt i prosjektene vi kontrollerer.</p>
+        <ol class="three">
+          <li><b>01</b><div><h3>Solid erfaring</h3><p>Vi forstår byggeprosessen og jobber tett med ansvarlig prosjekterende og utførende underveis.</p></div></li>
+          <li><b>02</b><div><h3>Solid oppfølging</h3><p>Vi tar dialogen direkte med ansvarlig søker, prosjekterende og utførende. Byggherre slipper å være mellommann.</p></div></li>
+          <li><b>03</b><div><h3>Høy kvalitet og sikkerhet</h3><p>Vi leverer det vi lover, til avtalt tid og kostnad, etter gjeldende regelverk og standarder.</p></div></li>
+        </ol>
+        <a class="more" href="#referanser"><span>Se hva vi har kontrollert</span></a>
+      </div>
+      <figure class="a"><img src="img/byggeplass-gruppe.jpg" alt="Befaring på byggeplass med stålkonstruksjoner" loading="lazy"></figure>
+      <figure class="b"><img src="img/oransje-jakker.jpg" alt="To personer i oransje vernejakker på en byggeplass" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="sheet ground" id="fag">
+    <h2><span class="mask"><span class="rise">Trygghet som varer</span></span></h2>
+    <div class="land"><img src="img/fjelldal.jpg" alt="Fjelldal i tåke" loading="lazy"><img class="cut" src="img/fjell-venstre.webp" alt="" aria-hidden="true" loading="lazy"></div>
+    <div class="wrap fag">
+      <article>
+        <span class="mono">Fagområde 01</span>
+        <h3>Geoteknikk</h3>
+        <p>Uavhengig kontroll av det bygget skal stå på. Vi kontrollerer at fundamentering og grunnarbeider er riktig prosjektert og riktig utført.</p>
+        <ul><li>Fundamentering</li><li>Setninger</li><li>Bæreevne</li><li>Skråningsstabilitet</li><li>Kvikkleire</li></ul>
+      </article>
+      <article>
+        <span class="mono">Fagområde 02</span>
+        <h3>Konstruksjonssikkerhet</h3>
+        <p>Uavhengig kontroll av det som bærer bygget. Vi går gjennom beregninger og tegninger og følger opp at det bygges etter dem.</p>
+        <ul><li>Plasstøpt betong</li><li>Plattendekker</li><li>Stål</li><li>Tre</li><li>Armering</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="sheet refs" id="referanser">
+    <div class="wrap">
+      <div class="head">
+        <h2>19 kontroller, fra barnehager til høyfjellshotell.</h2>
+        <p>Vi tar oppdrag over hele landet, hovedsakelig i Innlandet og Trøndelag.</p>
+      </div>
+      <ol class="chips">
+        <li><b>01</b>Coop Obs Bygg Oppdal</li><li><b>02</b>Moøya driftssentral</li><li><b>03</b>Hårstad Minde B2</li><li><b>04</b>Tynset politistasjon</li><li><b>05</b>Røros legesenter</li><li><b>06</b>Gårbakken Hageby</li><li><b>07</b>Rørosmeieriet</li><li><b>08</b>Rømmetunet</li><li><b>09</b>Tynset svømmehall</li><li><b>10</b>Vola barnehage</li><li><b>11</b>Tjønnbakken</li><li><b>12</b>Røros videregående skole</li><li><b>13</b>Alvdal barneskole</li><li><b>14</b>Os barnehage</li><li><b>15</b>Malvik samfunnshus</li><li><b>16</b>Hanstad skole</li><li><b>17</b>Roa omsorgsboliger</li><li><b>18</b>Rennebu helsesenter</li><li><b>19</b>The Lodge høyfjellshotell</li>
+      </ol>
+
+      <div class="proj-head">
+        <h3>Utvalgte prosjekter som prosjekterende</h3>
+        <span class="mono">9 prosjekter</span>
+      </div>
+      <ul class="proj">
+        <li><span class="mono">Lillehammer · Konstruksjon</span><h4>Mesnakvartalet</h4><p>107 leiligheter i tre blokker over sju etasjer og parkeringskjeller i tre plan. 25 000 m².</p></li>
+        <li><span class="mono">Rindal · Geoteknikk</span><h4>Hov bolig- og næringsbygg</h4><p>Grunnundersøkelser og detaljprosjektering av fundamentering under marin grense.</p></li>
+        <li><span class="mono">Trondheim · Konstruksjon</span><h4>Ringve Park BT4</h4><p>To blokker på fem plan. Betong, plattendekker og stål, med sammenstilling av BIM-modeller.</p></li>
+        <li><span class="mono">Gardermoen · Geoteknikk</span><h4>Betong Øst</h4><p>Etablering av betongfabrikk. Fundamentering, setninger og bæreevne.</p></li>
+        <li><span class="mono">Trondheim · Konstruksjon</span><h4>Tiller Hageby BT1 og BT2</h4><p>Fire leilighetsbygg på fire etasjer over parkeringskjeller. Ca. 10 000 m².</p></li>
+        <li><span class="mono">Berkåk · Geoteknikk</span><h4>Rennebu brannstasjon</h4><p>Masseutskifting av fire meter tykt myrlag, med hydrologi og drenering av omliggende myrer.</p></li>
+        <li><span class="mono">Trondheim · Konstruksjon</span><h4>Nye St. Olav domkirke</h4><p>Ny katolsk kirke og klokketårn i betong og tre. 2 600 m².</p></li>
+        <li><span class="mono">Eidsvoll · Konstruksjon</span><h4>Grindatunet</h4><p>Leilighetsblokk på fem etasjer med parkeringskjeller i plasstøpt betong.</p></li>
+        <li><span class="mono">Støren · Geoteknikk</span><h4>Ambulansestasjon</h4><p>Fundamentering, setninger, bæreevne og skråningsstabilitet.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel" id="kontakt">
+    <img src="img/fjell-lys.jpg" alt="Fjell i lavt kveldslys over et vann" loading="lazy">
+    <div class="say">
+      <p class="big">Ta kontakt for en uformell prat, så forteller vi hva kontrollen innebærer for prosjektet deres.</p>
+      <a class="pill inv" href="mailto:post@inntek.no">post@inntek.no <i>→</i></a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap grid">
+    <div class="logo"><img src="img/logo-hvit.png" alt="Inntek"></div>
+    <div class="col wide">
+      <h5>Kontakt</h5>
+      <ul>
+        <li><a href="mailto:post@inntek.no">post@inntek.no</a></li>
+        <li><a href="tel:+4741519647">+47 41 51 96 47</a></li>
+      </ul>
+    </div>
+    <div class="col wide">
+      <h5>Adresse</h5>
+      <ul><li>Eidsveien 136</li><li>2540 Tolga</li></ul>
+    </div>
+    <div class="col">
+      <h5>Sider</h5>
+      <ul>
+        <li><a href="#kontroll">Uavhengig kontroll</a></li>
+        <li><a href="#fag">Fagområder</a></li>
+        <li><a href="#referanser">Referanser</a></li>
+      </ul>
+    </div>
+    <div class="base mono"><span>© 2026 Inntek AS</span><span>Sentral godkjenning · Tiltaksklasse 2</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Ticker: duplicate the list once so the CSS loop is seamless.
+  var t=document.getElementById('tick');
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    [].slice.call(t.children).forEach(function(li){var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');t.appendChild(c)});
+  }
+  // Mobile menu
+  var nav=document.getElementById('nav'),mb=document.getElementById('menuBtn');
+  mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Lukk':'Meny'});
+  nav.addEventListener('click',function(e){if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded',false);mb.textContent='Meny'}});
+  // Pen marks: rebuild each path in the svg's real pixel size. Keeps the line even and lets
+  // the draw-on animation measure the whole loop as one stroke.
+  var pens=[].slice.call(document.querySelectorAll('.pen svg'));
+  pens.forEach(function(svg){var p=svg.querySelector('path'),vb=svg.viewBox.baseVal;svg._d=p.getAttribute('d');svg._w=vb.width;svg._h=vb.height});
+  function fitPens(){
+    pens.forEach(function(svg){
+      var r=svg.getBoundingClientRect();if(!r.width)return;
+      var sx=r.width/svg._w,sy=r.height/svg._h,i=0;
+      var d=svg._d.replace(/-?\d*\.?\d+/g,function(n){return (+n*(i++%2?sy:sx)).toFixed(2)});
+      svg.setAttribute('viewBox','0 0 '+r.width.toFixed(2)+' '+r.height.toFixed(2));
+      svg.removeAttribute('preserveAspectRatio');
+      svg.querySelector('path').setAttribute('d',d);
+      svg.classList.add('fit');
+    });
+  }
+  fitPens();window.addEventListener('resize',fitPens);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitPens);
+
+  // ---------- life ----------
+  if(document.documentElement.classList.contains('fx')){
+    var $=function(q){return [].slice.call(document.querySelectorAll(q))};
+    // 1. Text sharpens line by line. Words are wrapped, then grouped by the line they land on.
+    $('.panel .big, .offset h2, .offset .txt > p, .refs .head h2, .refs .head p, .proj-head h3, .fag h3').forEach(function(el){
+      var words=el.textContent.trim().split(/\s+/);el.textContent='';
+      words.forEach(function(w,i){var s=document.createElement('span');s.className='w';s.textContent=w;el.appendChild(s);if(i<words.length-1)el.appendChild(document.createTextNode(' '))});
+      var top=null,line=-1;
+      [].forEach.call(el.children,function(s){if(s.offsetTop!==top){top=s.offsetTop;line++}s.style.setProperty('--l',Math.min(line,9))});
+      el.classList.add('ln');
+    });
+    // 2. Blocks fade in and move up a little.
+    $('.hero figure, .ticker, .klasse, .three li, .more, .offset figure, .fag article, .chips, .proj').forEach(function(el){el.classList.add('rv')});
+    $('.three li').forEach(function(el,i){el.style.setProperty('--d',(i%3)*120+'ms')});
+    $('.more').forEach(function(el){el.style.setProperty('--d','250ms')});
+    $('.offset figure.b, .fag article:nth-child(2)').forEach(function(el){el.style.setProperty('--d','180ms')});
+    $('.hero h1 .l').forEach(function(el,i){el.style.setProperty('--l',i)});
+    $('.hero figure').forEach(function(el){el.style.setProperty('--d','500ms')});
+    $('.ticker').forEach(function(el){el.style.setProperty('--d','800ms')});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px',threshold:.12});
+    $('.ln, .rv, .ground h2').forEach(function(el){io.observe(el)});
+    requestAnimationFrame(function(){requestAnimationFrame(function(){document.querySelector('.hero h1').classList.add('seen')})});
+    // 3. Gentle parallax: images sit slightly enlarged in their frame and drift as the page scrolls.
+    var par=$('.offset figure img, .panel > img, .ground .land img');
+    par.forEach(function(el){el.setAttribute('data-par','')});
+    var tick=false;
+    function drift(){
+      tick=false;var vh=window.innerHeight;
+      par.forEach(function(el){
+        var r=el.parentElement.getBoundingClientRect();
+        if(r.bottom<-80||r.top>vh+80)return;
+        var p=((r.top+r.height/2)-vh/2)/(vh/2+r.height/2);
+        el.style.setProperty('--p',Math.max(-1,Math.min(1,p)).toFixed(3));
+      });
+    }
+    window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(drift)}},{passive:true});
+    window.addEventListener('resize',drift);drift();
+    // 4. Hover on mono links: letters shuffle from left to right, then settle.
+    function shuffle(holder,host){
+      var orig=holder.textContent,pool=orig.replace(/[^A-Za-zÆØÅæøå]/g,'')||'x',raf=0;
+      host.addEventListener('mouseenter',function(){
+        cancelAnimationFrame(raf);var t0=performance.now(),dur=Math.min(650,220+orig.length*26),last=0;
+        (function step(now){
+          var k=(now-t0)/dur;
+          if(k>=1){holder.textContent=orig;return}
+          if(now-last>45){last=now;
+            var n=Math.floor(k*orig.length),out=orig.slice(0,n);
+            for(var i=n;i<orig.length;i++){var c=orig[i];out+=(i<n+4&&/[A-Za-zÆØÅæøå]/.test(c))?pool[Math.floor(Math.random()*pool.length)]:c}
+            holder.textContent=out;
+          }
+          raf=requestAnimationFrame(step);
+        })(t0);
+      });
+      host.addEventListener('mouseleave',function(){cancelAnimationFrame(raf);holder.textContent=orig});
+    }
+    $('.nav a.link, .more span').forEach(function(el){shuffle(el,el.closest('a'))});
+    $('.pill').forEach(function(a){
+      var t=a.firstChild;if(!t||t.nodeType!==3)return;
+      var s=document.createElement('span');s.textContent=t.textContent.trim();a.replaceChild(s,t);shuffle(s,a);
+    });
+  }
+})();
+</script>
+</body>
+</html>
