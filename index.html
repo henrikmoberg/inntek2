@@ -493,8 +493,10 @@ html.fx .offset .b img[data-par]{animation:breathe 18s ease-in-out infinite alte
     $('.hero figure').forEach(function(el){el.style.setProperty('--d','500ms')});
     $('.ticker').forEach(function(el){el.style.setProperty('--d','800ms')});
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px',threshold:.12});
-    $('.ln, .rv, .ground h2').forEach(function(el){io.observe(el)});
-    requestAnimationFrame(function(){requestAnimationFrame(function(){document.querySelector('.hero h1').classList.add('seen')})});
+    // The hero's own blocks (picture, reference bar) are shown on load, not when scrolled into view:
+    // the reference bar sits at the very bottom of the screen and could otherwise stay hidden.
+    $('.ln, .rv, .ground h2').forEach(function(el){if(!el.closest('.hero'))io.observe(el)});
+    requestAnimationFrame(function(){requestAnimationFrame(function(){$('.hero h1, .hero .rv').forEach(function(el){el.classList.add('seen')})})});
     // 3. Gentle parallax: images sit slightly enlarged in their frame and drift as the page scrolls.
     var par=$('.offset figure img, .panel > img, .ground .land img');
     par.forEach(function(el){el.setAttribute('data-par','')});
