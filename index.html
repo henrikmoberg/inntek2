@@ -25,7 +25,7 @@
   --mono:"Spline Sans Mono",ui-monospace,Consolas,monospace;
   --gut:clamp(20px,4vw,48px);
   --max:1440px;
-  --r:18px;
+  --r:clamp(24px,2.6vw,40px);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -122,11 +122,10 @@ html.fx .hero h1.seen .pen path{animation:draw 1s cubic-bezier(.6,.1,.2,1) .85s 
 
 /* ---------- big word over landscape ---------- */
 .ground{--land:clamp(320px,52vw,760px);--pad:clamp(40px,6vw,90px);position:relative;padding-top:var(--pad);text-align:center;overflow:hidden}
-.ground h2{font-weight:400;font-size:clamp(3rem,10vw,10rem);line-height:.92;letter-spacing:-.04em;position:absolute;left:-2.6vw;right:2.6vw;z-index:2;top:calc(var(--pad) + .36 * var(--land) - .55em)}
+.ground h2{font-weight:400;font-size:clamp(3rem,10vw,10rem);line-height:.92;letter-spacing:-.04em;position:relative;top:.18em;z-index:5;margin-bottom:-.52em}
 @media (max-width:620px){.ground h2{left:0;right:0}}
 .ground .land{overflow:hidden;position:relative;height:var(--land)}
 .ground .land img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.ground .land img.cut{z-index:3;pointer-events:none} /* the left mountain, cut out, so the heading passes behind it */
 .ground .land::before{z-index:4;content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bone) 0%,rgba(242,240,231,.55) 16%,rgba(242,240,231,0) 38%,rgba(242,240,231,0) 62%,var(--bone) 100%)}
 .fag{text-align:left;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:clamp(-120px,-8vw,-40px);position:relative;z-index:5;padding-bottom:clamp(80px,10vw,150px)}
 .fag article{background:var(--shell);border-radius:12px;padding:clamp(24px,3vw,40px);display:grid;gap:18px;align-content:start;justify-items:start}
@@ -149,9 +148,12 @@ html.fx .hero h1.seen .pen path{animation:draw 1s cubic-bezier(.6,.1,.2,1) .85s 
 .chips li:hover b{color:var(--hivis)}
 .proj-head{margin:clamp(64px,8vw,120px) calc(100%/12) 26px;display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
 .proj-head h3{font-weight:500;font-size:clamp(1.5rem,2.3vw,2.15rem);letter-spacing:-.015em;line-height:1.15}
-.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);margin-inline:calc(100%/12)}
-.proj li{background:var(--bone);padding:24px 22px 28px 0;display:grid;gap:10px;align-content:start;transition:background .2s}
-.proj li:not(:nth-child(3n+1)){padding-left:22px}
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin-inline:calc(100%/12)}
+/* lines only between boxes, open on the outer left and right */
+.proj li+li{border-left:1px solid var(--line)}
+.proj li:nth-child(3n+1){border-left:0}
+.proj li:nth-child(n+4){border-top:1px solid var(--line)}
+.proj li{background:var(--bone);padding:24px 22px 28px;display:grid;gap:10px;align-content:start;transition:background .2s}
 .proj li:hover{background:var(--shell)}
 .proj .mono{color:var(--moss);font-size:11px}
 .proj h4{margin:0;font-size:1.15rem;font-weight:600;line-height:1.25}
@@ -192,8 +194,9 @@ footer .base{grid-column:1/13;display:flex;justify-content:space-between;gap:16p
   .refs .head h2,.refs .head p{grid-column:1/13}
   .chips,.proj,.proj-head{margin-inline:0}
   .proj{grid-template-columns:1fr 1fr}
-  .proj li:nth-child(n){padding-left:0}
-  .proj li:nth-child(even){padding-left:22px}
+  .proj li:nth-child(n){border-left:1px solid var(--line);border-top:0}
+  .proj li:nth-child(odd){border-left:0}
+  .proj li:nth-child(n+3){border-top:1px solid var(--line)}
   footer .logo,footer .col,footer .col.wide{grid-column:span 6}
   footer .logo{grid-column:1/13}
 }
@@ -201,7 +204,8 @@ footer .base{grid-column:1/13;display:flex;justify-content:space-between;gap:16p
   .hero h1 span.l{white-space:normal}
   .hero h1 .i1,.hero h1 .i2{padding-left:.7em}
   .proj{grid-template-columns:1fr}
-  .proj li:nth-child(n){padding-left:0}
+  .proj li:nth-child(n){border-left:0}
+  .proj li:nth-child(n+2){border-top:1px solid var(--line)}
   .klasse li{grid-template-columns:36px 1fr}
   .klasse li em{grid-column:2;justify-self:start}
   footer .col,footer .col.wide{grid-column:1/13}
@@ -228,13 +232,55 @@ html.fx .panel>img[data-par]{--s:1.12;--amt:5%}
 html.fx .ground .land img[data-par]{--s:1.14;--amt:6%}
 html.fx .offset .b img[data-par]{animation:breathe 18s ease-in-out infinite alternate}
 @keyframes breathe{from{scale:1.34}to{scale:1.16}}
+
+/* ---------- dark section: references and projects, down to the contact image ---------- */
+.refs{background:var(--ink);color:var(--bone);padding-bottom:calc(clamp(80px,10vw,150px) + var(--r))}
+.refs+.panel{margin-top:calc(-1 * var(--r));z-index:1}
+.refs .head p,.refs .proj p{color:rgba(242,240,231,.7)}
+.refs .chips li{background:rgba(242,240,231,.08)}
+.refs .chips li b,.refs .proj .mono,.refs .proj-head .mono{color:rgba(242,240,231,.5)}
+.refs .chips li:hover{background:var(--bone);color:var(--ink)}
+.refs .chips li:hover b{color:var(--moss)}
+.refs .proj{border-color:rgba(242,240,231,.16)}
+.refs .proj li{background:transparent;border-color:rgba(242,240,231,.16)}
+.refs .proj li:hover{background:rgba(242,240,231,.06)}
+
+/* ---------- header turns dark while it sits over the dark references section ---------- */
+.top{transition:background .35s,color .35s}
+.top.dark{background:rgba(25,35,31,.94);color:var(--bone)}
+.top.dark .nav a.link{background-image:linear-gradient(var(--bone),var(--bone))}
+.top.dark .pill{border-color:var(--bone)}
+.top.dark .pill i{background:var(--bone);color:var(--ink)}
+.top.dark .pill:hover{background:var(--bone);color:var(--ink)}
+.top.dark .pill:hover i{background:var(--hivis)}
+.brand{position:relative;display:block}
+.brand .lt{position:absolute;left:0;top:0;opacity:0;transition:opacity .35s}
+.brand .dk{transition:opacity .35s}
+.top.dark .brand .lt{opacity:1}
+.top.dark .brand .dk{opacity:0}
+
+/* ---------- desktop-only notice: the proposals are shown to the client on a computer ---------- */
+.desk-only{display:none}
+@media (max-width:899px){
+  html,body{overflow:hidden;height:100%}
+  .desk-only{display:flex;position:fixed;inset:0;z-index:99999;flex-direction:column;justify-content:center;gap:22px;padding:40px 32px;background:#16181a;color:#f4f3ef;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .desk-only img{width:96px;height:auto}
+  .desk-only h2{margin:0;font-size:1.6rem;font-weight:500;line-height:1.2;letter-spacing:-.01em}
+  .desk-only p{margin:0;font-size:1rem;line-height:1.55;color:rgba(244,243,239,.78);max-width:32ch}
+}
 </style>
 </head>
 <body>
+<div class="desk-only" role="alertdialog" aria-labelledby="desk-t">
+  <img src="img/logo-hvit.png" alt="Inntek">
+  <h2 id="desk-t">Åpne forslaget på en PC eller Mac</h2>
+  <p>Dette designforslaget er laget for å vises på en større skjerm. Åpne lenken på en datamaskin for å se det slik det er tenkt.</p>
+</div>
+
 
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#hjem" aria-label="Inntek, til toppen"><img src="img/logo-mork.png" alt="Inntek"></a>
+    <a class="brand" href="#hjem" aria-label="Inntek, til toppen"><img class="dk" src="img/logo-mork.png" alt="Inntek"><img class="lt" src="img/logo-hvit.png" alt="" aria-hidden="true"></a>
     <nav class="nav" id="nav" aria-label="Hovedmeny">
       <a class="link" href="#kontroll">Uavhengig kontroll</a>
       <a class="link" href="#hvorfor">Hvorfor Inntek</a>
@@ -305,7 +351,7 @@ html.fx .offset .b img[data-par]{animation:breathe 18s ease-in-out infinite alte
         <p>Inntek ble etablert i 2024, men vi har mange år bak oss som prosjekterende. Det gir oss god faglig innsikt i prosjektene vi kontrollerer.</p>
         <ol class="three">
           <li><b>01</b><div><h3>Solid erfaring</h3><p>Vi forstår byggeprosessen og jobber tett med ansvarlig prosjekterende og utførende underveis.</p></div></li>
-          <li><b>02</b><div><h3>Solid oppfølging</h3><p>Vi tar dialogen direkte med ansvarlig søker, prosjekterende og utførende. Byggherre slipper å være mellommann.</p></div></li>
+          <li><b>02</b><div><h3>Grundig oppfølging</h3><p>Vi tar dialogen direkte med ansvarlig søker, prosjekterende og utførende. Byggherre slipper å være mellommann.</p></div></li>
           <li><b>03</b><div><h3>Høy kvalitet og sikkerhet</h3><p>Vi leverer det vi lover, til avtalt tid og kostnad, etter gjeldende regelverk og standarder.</p></div></li>
         </ol>
         <a class="more" href="#referanser"><span>Se hva vi har kontrollert</span></a>
@@ -317,7 +363,7 @@ html.fx .offset .b img[data-par]{animation:breathe 18s ease-in-out infinite alte
 
   <section class="sheet ground" id="fag">
     <h2><span class="mask"><span class="rise">Trygghet som varer</span></span></h2>
-    <div class="land"><img src="img/fjelldal.jpg" alt="Fjelldal i tåke" loading="lazy"><img class="cut" src="img/fjell-venstre.webp" alt="" aria-hidden="true" loading="lazy"></div>
+    <div class="land"><img src="img/fjelldal.jpg" alt="Fjelldal i tåke" loading="lazy"></div>
     <div class="wrap fag">
       <article>
         <span class="mono">Fagområde 01</span>
@@ -488,6 +534,15 @@ html.fx .offset .b img[data-par]{animation:breathe 18s ease-in-out infinite alte
       var s=document.createElement('span');s.textContent=t.textContent.trim();a.replaceChild(s,t);shuffle(s,a);
     });
   }
+})();
+</script>
+<script>
+/* Header goes dark once its middle line reaches the dark references section, and stays dark to the bottom of the page. Reads positions only; scrolling stays native. */
+(function(){
+  var top=document.querySelector('.top'),dark=document.querySelector('.refs'),t=false;
+  function check(){t=false;var r=dark.getBoundingClientRect(),y=top.offsetHeight/2;top.classList.toggle('dark',r.top<=y)}
+  addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(check)}},{passive:true});
+  addEventListener('resize',check);addEventListener('load',check);check();
 })();
 </script>
 </body>
